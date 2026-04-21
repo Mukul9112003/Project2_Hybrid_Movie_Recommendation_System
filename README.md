@@ -1,64 +1,133 @@
-# Hybrid Movie Recommendation System
+#  Hybrid Movie Recommendation System
 
-## Overview
-This project implements a hybrid movie recommendation system that combines collaborative filtering and content-based filtering to provide personalized movie suggestions.
+This project is a simple attempt to build a **real-world movie recommendation system** and take it beyond just a notebook.
 
----
+Instead of stopping at model building, I focused on making it usable — by exposing it through an API, adding a UI, and deploying it using Docker.
 
-## Features
-
-- Hybrid recommender architecture
-- Collaborative filtering candidate generation
-- TF-IDF content-based refinement
-- Meta-ranking using SVM and Logistic Regression
-- MLflow experiment tracking
-- Ranking evaluation metrics
-- FastAPI recommendation API
-- Streamlit user interface
-- Docker deployment
+The system combines multiple recommendation techniques to give better results rather than relying on just one approach.
 
 ---
 
-## Recommendation Pipeline
+##  What this project does
 
-User Data → Collaborative Filtering → Candidate Movies → Content-Based Refinement → Meta Ranking (SVM) → Top-N Recommendations
+You can enter a movie name and get recommendations using:
 
----
+* Content-based filtering (based on movie details)
+* Collaborative filtering (based on user ratings)
+* A hybrid approach (combining both)
 
-## Evaluation Metrics
-
-The system was evaluated using ranking metrics:
-
-- Precision@K
-- Recall@K
-- NDCG@K
-
-These metrics measure the quality of top-N recommendations.
+It also handles slightly incorrect inputs using fuzzy matching.
 
 ---
 
-## Technologies Used
+##  How it works (in simple terms)
 
-- Python
-- Scikit-learn
-- TF-IDF Vectorization
-- Logistic Regression
-- Support Vector Machine
-- MLflow
-- FastAPI
-- Streamlit
-- Docker
+* **Content-Based Filtering**
+  Looks at movie titles and genres, converts them into numerical form using TF-IDF, and finds similar movies using cosine similarity.
 
----
+* **Collaborative Filtering**
+  Uses user rating patterns and finds similar movies using KNN.
 
-## Deployment
+* **Hybrid Model**
+  Combines both scores:
 
-The recommendation system exposes a FastAPI endpoint that returns top-N movie recommendations. A Streamlit interface allows users to interact with the system.
+  Final Score = 0.6 × Content + 0.4 × Collaborative
 
 ---
 
-## Future Improvements
+## 🛠️ Tech Used
 
-- Integrate deep learning recommenders
-- Add user behavior tracking
-- Improve cold-start recommendations
+* Python
+* Pandas, Scikit-learn
+* FastAPI (for backend)
+* Streamlit (for UI)
+* Docker (for deployment)
+
+---
+
+## 📂 Project Structure
+
+```
+movie-recommender/
+│
+├── app/
+│   ├── main.py
+│   ├── model.py
+│
+├── data/
+│   ├── movies.csv
+│   ├── ratings.csv
+│
+├── streamlit_app.py
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+```
+
+---
+
+##  Running the project locally
+
+### Option 1: Using Docker (recommended)
+
+```bash
+docker-compose up --build
+```
+
+Then open:
+
+* API docs → http://localhost:8000/docs
+* UI → http://localhost:8501
+
+---
+
+## 🐳 Docker Image (Pull and Run)
+
+If you don’t want to build locally, you can directly pull the image:
+
+ **Docker Hub Link:**
+`PASTE YOUR LINK HERE`
+
+Example:
+
+```bash
+docker pull your-username/movie-recommender
+docker run -p 8000:8000 your-username/movie-recommender
+```
+
+---
+
+## 📡 API Endpoints
+
+* `/content?movie=batman`
+* `/collaborative?movie=batman`
+* `/hybrid?movie=batman`
+
+---
+
+## 💡 What I learned from this project
+
+* How recommendation systems actually work under the hood
+* Difference between content-based and collaborative filtering
+* How to convert ML code into a usable API
+* Basics of Docker and deployment
+* Structuring a project like a real application
+
+---
+
+## 🔮 Possible improvements
+
+* Add movie posters (using external API)
+* Add user login + personalization
+* Add evaluation metrics (precision@k, recall@k)
+* Deploy fully on AWS with CI/CD
+
+---
+
+## 👤 Author
+
+Mukul Mehta
+
+---
+
+If you found this useful, feel free to star ⭐ the repo.
